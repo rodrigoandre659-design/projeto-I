@@ -10,7 +10,6 @@ const int echo=22;
 const int buzzer=21;
 
 const int motor1=5;
-const int motor2=0;
 
 Servo servo;
 
