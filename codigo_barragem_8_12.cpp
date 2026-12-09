@@ -1,3 +1,8 @@
+const int pinoR = 2;
+const int pinoB = 3;
+const int pinoG = 4;
+const int pinoLDR = 5;
+
 #include <ESP32Servo.h>
 
 const int red = 2;      
@@ -9,13 +14,33 @@ const int trig = 23;
 const int echo = 22;
 const int buzzer = 21;
 
-const int motor1 = 20;   
+const int motor1 = 20; 
+//falta adicionar os pinos do rgb e do ldr
+const int rgbRed = ;
+const int rgbBlue = ;
+const int rgbGreen = ;
+const int pinoLDR = ;
 
 Servo servo;
 
 int fase = 0;
 unsigned long tempoFase = 0;
 
+const int limiarEscuro = 3000;
+unsigned long ultimaLeituraLDR = 0;
+
+void luzBranca(bool ligar) {
+  if (ligar) {
+    digitalWrite(rgbRed, HIGH);
+    digitalWrite(rgbBlue, HIGH);
+    digitalWrite(rgbGreen, HIGH);
+  } 
+  else {
+    digitalWrite(rgbRed, LOW);
+    digitalWrite(rgbBlue, LOW);
+    digitalWrite(rgbGreen, LOW);
+  }
+}
 
 float distancia() {
   digitalWrite(trig, LOW);
@@ -113,11 +138,37 @@ void setup() {
   servo.setPeriodHertz(50);
   servo.attach(pinoServo, 500, 2400);
 
+  //iluminacao
+  Serial.begin(115200);
+
+  pinMode(rgbRed, OUTPUT);
+  pinMode(rgbBlue, OUTPUT);
+  pinMode(rgbGreen, OUTPUT);
+
+  luzBranca(false);
+
   setEstadoDefault();
 }
 
 void loop() {
   static unsigned long ultimaMedicao = 0;
+  unsigned long agora = millis();
+
+  if (agora - ultimaLeituraLDR >= 100) {
+    ultimaLeituraLDR = agora;
+
+    int valorLuz = analogRead(pinoLDR);
+    Serial.print("Leitura LDR: ");
+    Serial.println(valorLuz);
+
+    // Baixa luminosidade = valor ALTO no LDR -> acende o RGB
+    if (valorLuz > limiarEscuro) {
+    luzBranca(true);
+    } 
+    else {
+      luzBranca(false);
+    }
+  }
 
   // atualiza a velocidade do motor em rampa e sem bloquear
   atualizarMotor();
