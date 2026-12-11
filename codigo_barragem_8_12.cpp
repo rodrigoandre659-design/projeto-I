@@ -15,6 +15,7 @@ const int echo = 22;
 const int buzzer = 21;
 
 const int motor1 = 20; 
+
 //falta adicionar os pinos do rgb e do ldr
 const int rgbRed = ;
 const int rgbBlue = ;
