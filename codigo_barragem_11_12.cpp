@@ -1,3 +1,5 @@
+//este foi o codigo que ficou desde a noitada de 11/12
+
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <ESP32Servo.h>
